@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Film library · Clinical Cinema</title>
+<style>
+*{box-sizing:border-box}
+body{width:min(92%,69rem);margin:auto;background:#0b1118;color:#f6f3eb;font:1rem/1.5 system-ui,sans-serif}
+header,footer,strong,aside{display:flex;align-items:center;gap:.7rem}
+header{padding:1rem 0;border-bottom:1px solid #2a343f;font-weight:650;letter-spacing:-.03em}
+header svg,aside svg{color:#9de5d4;flex:none}
+small,b{font:600 .72rem/1.4 system-ui;letter-spacing:.13em;text-transform:uppercase}
+small{margin-left:auto;color:#b5c3cf}
+h1,h2,p{margin:0}
+h1,h2{font:normal clamp(2.6rem,5vw,4rem)/1.1 Georgia,serif;letter-spacing:-.035em}
+h1{margin:clamp(1.4rem,3vw,2.3rem) 0 .45rem}
+p,aside,footer{color:#bbc6d2}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;margin:1.6rem 0 1.25rem}
+a{--ink:#9de5d4;display:flex;flex-direction:column;overflow:hidden;background:#141d27;border:1px solid #303b47;border-radius:14px;text-decoration:none;color:inherit}
+a:nth-child(2){--ink:#d5baff}
+a:last-child{--ink:#ffc38a}
+a:hover,a:focus-visible{border-color:var(--ink);background:#1a2531}
+a:focus-visible{outline:3px solid white;outline-offset:4px}
+a:hover strong,a:focus-visible strong{text-decoration:underline;text-underline-offset:4px}
+a svg{display:block;width:100%;height:auto;background:radial-gradient(ellipse at 65% 95%,#a3d5ce,#245669 55%,#102337)}
+a:nth-child(2) svg{background:radial-gradient(circle,#714874,#362e59 54%,#1d1936)}
+a:last-child svg{background:radial-gradient(ellipse at 70% 105%,#ffbd70,#a45045 58%,#452638)}
+section{display:flex;flex-direction:column;flex:1;padding:clamp(1rem,1.8vw,1.4rem)}
+b,strong{color:var(--ink)}
+b{display:flex;align-items:center;gap:.5rem}
+b:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+h2{font-size:clamp(1.65rem,2.7vw,2.05rem);margin:.55rem 0 .65rem}
+section p{font-size:.94rem;margin-bottom:1.3rem}
+strong{margin-top:auto;font-size:.92rem;font-weight:600;justify-content:space-between;border-top:1px solid #ffffff20;padding-top:.8rem}
+strong span{font:1.4rem/1 system-ui}
+aside{font-size:.91rem}
+footer{font-size:.84rem;border-top:1px solid #2a343f;margin-top:1.35rem;padding:1rem 0 1.5rem}
+@media(max-width:50rem){
+body{max-width:29rem}
+nav{grid-template-columns:1fr}
+h2{font-size:1.9rem}
+}
+</style>
+</head>
+<body>
+<header>
+<svg aria-hidden="true" width="33" height="28" viewBox="0 0 33 28" fill="currentColor">
+<rect y="1" width="33" height="26" rx="5"/>
+<path stroke="#0b1118" stroke-width="3" d="M10 14h13M16.5 7.5v13"/>
+<path stroke="#0b1118" stroke-width="3" stroke-dasharray="3 3" d="M4.5 3.5v21m24-21v21"/>
+</svg>
+Clinical Cinema <small>03 films</small>
+</header>
+<main>
+<h1>Film library</h1>
+<p>Original animated films for medical study. All patients are fictional.</p>
+<nav aria-label="Study films">
+<a href="films/longest-night.html">
+<svg aria-hidden="true" viewBox="0 0 320 164">
+<circle cx="217" cy="67" r="49" fill="#e1fff6" opacity=".09"/>
+<circle cx="217" cy="67" r="34" fill="#e1fff6"/>
+<path fill="#427082" d="M0 99 63 59 106 88 146 72 216 107 271 62 320 89V164H0"/>
+<path fill="#203f54" d="M0 89 38 78 113 118 164 99 194 118 255 90 320 77V164H0"/>
+<path fill="#112d40" d="M121 143V99h35V83h30v27h25v33"/>
+<path stroke="#ffd79b" stroke-width="5" stroke-dasharray="5 4" d="M128 107h23m-23 10h23m10-8h21m-21 9h42"/>
+<path stroke="#c0fff3" stroke-width="3" d="M165 95h12m-6-6v12"/>
+<path fill="#0c2031" d="M0 164V117l23 5 13-56 16 60 9 2 11-36 12 40 133 9 13-35 9 29 19-14 14-58 14 50 8-3 13-69 13 59v64"/>
+<path stroke="#e6ffff" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 16 1 29 2 13" opacity=".75" d="M-5 27 320 11M-20 51 322 36M5 72 317 55M-9 95 320 81M0 130 320 105M8 153 310 129"/>
+</svg>
+<section>
+<b>Pulmonary</b>
+<h2>The Longest Night</h2>
+<p>Follow 11 patients through one winter storm. Includes 14 chapters with embedded MP3 audio.</p>
+<strong>Open film <span aria-hidden="true">→</span></strong>
+</section>
+</a>
+<a href="films/night-choir.html">
+<svg aria-hidden="true" viewBox="0 0 320 164" fill="none" stroke="#e6caff">
+<circle cx="160" cy="82" r="72" opacity=".18"/>
+<circle cx="160" cy="82" r="62" opacity=".24"/>
+<path opacity=".75" d="M0 88h19l5-7 5 14 8-29 6 52 8-84 9 97 7-69 5 43 7-28 5 11h152l5-11 7 28 5-43 7 69 9-97 8 84 6-52 8 29 5-14 5 7h19"/>
+<g stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+<path fill="#55385e" d="M149 57Q146 28 126 51C103 78 90 141 119 129L140 120Q149 116 149 100ZM171 57Q174 28 194 51C217 78 230 141 201 129L180 120Q171 116 171 100Z"/>
+<path d="M156 29V62L129 88 121 110M164 29V62L191 88 199 110M140 77 132 63M129 88 114 91M126 96 137 105M180 77 188 63M191 88 206 91M194 96 183 105M156 39h8m-8 8h8m-8 8h8"/>
+</g>
+</svg>
+<section>
+<b>Pulmonary</b>
+<h2>The Night Choir</h2>
+<p>Hear the story unfold through 271 embedded voice clips.</p>
+<strong>Open film <span aria-hidden="true">→</span></strong>
+</section>
+</a>
+<a href="films/twelve-windows.html">
+<svg aria-hidden="true" viewBox="0 0 320 164">
+<circle cx="227" cy="74" r="49" fill="#ffd795"/>
+<path fill="#713741" d="M0 164V72h50v32h20V87h181V65h24v30h45v69"/>
+<path fill="#402535" d="M0 164v-54h32V93h26v30h217V85h31v20h14v59"/>
+<path fill="#201c2c" d="M77 164V40h26V28h62v12h58v124"/>
+<path fill="#543044" d="M223 40l27 16v108h-27"/>
+<path stroke="#fff0be" stroke-width="20" stroke-dasharray="21 11" d="M92 68h117M92 100h117M92 132h117"/>
+<path stroke="#ffaf66" stroke-width="20" stroke-dasharray="21 11" d="M92 68h21M156 68h21M124 100h21M188 100h21M156 132h21"/>
+<path stroke="#492438" stroke-width="2" d="M88 64h124M88 96h124M88 128h124M146 30V10m-9 6h18"/>
+</svg>
+<section>
+<b>Internal medicine</b>
+<h2>Twelve Windows</h2>
+<p>Watch and answer questions about 12 patients. Includes 214 embedded voice clips.</p>
+<strong>Open film <span aria-hidden="true">→</span></strong>
+</section>
+</a>
+</nav>
+<aside>
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.6" fill="none">
+<path d="M2 7h3l5-4v14l-5-4H2zM13 7q3 3 0 6m2-9q6 6 0 12"/>
+</svg>
+Each film opens in its own player. Prerecorded audio starts when you press Play.
+</aside>
+</main>
+<footer>For educational use only. This is not medical advice.</footer>
+</body>
+</html>
