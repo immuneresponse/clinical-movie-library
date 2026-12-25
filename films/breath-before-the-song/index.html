@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>[hidden]{display:none!important}</style>
+<title>The Breath Before the Song</title>
+<meta name="claude:search" content="Animated movie for the internal medicine shelf and Step 2 CK: five connected patient stories in pulmonology. Pseudo-exudate and albumin gradient, Fleischner lung nodule, asthma respiratory failure and intubation, ARDS lung-protective ventilation, COPD home oxygen criteria.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+/* VOICE an evening at a small concert hall   IDEA a storybook film on a program page
+   PICTURE the film itself, 16:9, first screen   COLOUR cream, ink, one hue per patient
+   TYPE Young Serif + DM Sans   LAYOUT film, controls, then the printed program with every number */
+:root{color-scheme:light;--bg:#fff7e6;--ink:#1d1a38;--mut:#625d7c;--card:#fff;--line:#efe0c0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid #ffb524;outline-offset:2px}
+.wrap{max-width:1500px;margin:0 auto;padding:max(14px,env(safe-area-inset-top,0px)) max(16px,2vw,env(safe-area-inset-right,0px)) 40px max(16px,2vw,env(safe-area-inset-left,0px))}
+#film{width:min(100%,calc((100svh - 118px)*16/9));margin:0 auto;background:var(--bg)}
+#stage{position:relative;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#fffaf0}
+#stage svg.layer,#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#s2{pointer-events:none}
+#s3{background:radial-gradient(circle at 50% 45%,#fff 0,#ffeef0 55%,#ffd3da 100%)}
+#dip{position:absolute;inset:0;background:#fffaf0;pointer-events:none}
+#cap{position:absolute;left:4%;right:4%;bottom:3%;display:flex;justify-content:center;pointer-events:none;transition:opacity .15s}
+#cap.off{opacity:0}
+#cap p{margin:0;color:#1d1a38;font-size:clamp(15px,1.95vw,29px);line-height:1.62;font-weight:500;text-align:center;text-wrap:balance;max-width:44em}
+#cap p>b{font-weight:500;background:rgba(255,255,255,.96);border-radius:.5em;padding:.24em .7em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+#who{display:inline-block;color:#fff;border-radius:99px;padding:.02em .65em;margin-right:.5em;font-weight:700;font-size:.82em}
+#who:empty{display:none}
+#poster{position:absolute;inset:0;display:grid;place-items:center;align-content:end;padding-bottom:4%;pointer-events:none}
+#poster[hidden]{display:none}
+#go{pointer-events:auto;display:inline-flex;align-items:center;gap:12px;border:0;border-radius:99px;background:#d8323a;color:#fff;font-weight:700;font-size:clamp(17px,1.8vw,26px);padding:.65em 1.3em;min-height:48px}
+#go:hover{background:#b9242c}
+#go svg{width:.9em;height:.9em;fill:currentColor}
+#bar{position:relative;height:26px;margin:8px 2px 0;cursor:pointer;touch-action:none}
+.seg{position:absolute;top:9px;height:8px;border-radius:5px;background:color-mix(in srgb,var(--h) 30%,#fff)}
+.seg.on{top:6px;height:14px}
+#fill{position:absolute;z-index:1;left:0;top:11px;height:4px;border-radius:3px;background:var(--ink);pointer-events:none}
+.ctl{display:flex;align-items:center;gap:4px}
+.ctl button{border:0;background:transparent;min-width:44px;height:44px;border-radius:99px;display:grid;place-items:center;font-weight:700;font-size:15px;flex:none}
+.ctl button:hover{background:#ffe9bd}
+.ctl svg{width:19px;height:19px;fill:currentColor}
+.ctl [aria-pressed=false]{opacity:.42}
+#chap{font-family:"Young Serif",Georgia,serif;font-size:19px;flex:1;padding-left:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#time{font-size:14px;color:var(--mut);white-space:nowrap;font-variant-numeric:tabular-nums}
+#film:fullscreen,#film.big{width:100vw;height:100vh;display:flex;flex-direction:column;justify-content:center;padding:0 12px}
+#film:fullscreen #stage{width:min(100%,calc((100vh - 90px)*16/9));margin:0 auto}
+#film.big{position:fixed;inset:0;z-index:9}
+.intro{max-width:1240px;margin:34px auto 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 48px;align-items:end}
+h1{font:400 clamp(34px,4.4vw,56px)/1.05 "Young Serif",Georgia,serif;margin:0;text-wrap:balance}
+.intro p{margin:0;color:var(--mut)}
+.intro p b{color:var(--ink)}
+#novoice{margin:10px 2px 0;padding:9px 16px;border-radius:14px;background:#ffe3a6;font-size:16px;line-height:1.4}
+#novoice[hidden]{display:none}
+#tr{max-width:1240px;margin:28px auto 0;background:var(--card);border-radius:22px;padding:22px 24px}
+#tr h2{font:400 30px/1.1 "Young Serif",Georgia,serif;margin:0}
+#tr>p{margin:6px 0 12px;color:var(--mut)}
+#lines{position:relative;height:min(60svh,480px);overflow-y:auto;border-top:2px solid var(--line)}
+#lines h3{font:400 21px/1.2 "Young Serif",Georgia,serif;color:var(--h);margin:22px 12px 6px}
+#lines button{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;width:100%;text-align:left;border:0;background:none;border-radius:12px;padding:8px 12px;line-height:1.5}
+#lines button:hover{background:#fff3d8}
+#lines button.on{background:#ffe3a6}
+#lines b{color:var(--h)}
+@media(max-width:560px){#lines button{grid-template-columns:minmax(0,1fr);gap:0}}
+#notes{max-width:1240px;margin:28px auto 0;columns:2;column-gap:20px}
+.note{break-inside:avoid;background:var(--card);border-radius:22px;padding:22px 24px;margin:0 0 20px;border:3px solid transparent}
+.note.on{border-color:var(--h)}
+.note h3{font:400 25px/1.2 "Young Serif",Georgia,serif;color:var(--h);margin:0 0 10px}
+.note button{border:2px solid var(--h);background:transparent;border-radius:99px;padding:6px 16px;font-weight:700;font-size:15px;min-height:42px;color:var(--h)}
+.note button:hover{background:var(--h);color:#fff}
+.note ul{margin:14px 0 0;padding-left:20px}
+.note li{margin:7px 0}
+.src{max-width:1240px;margin:10px auto 0;font-size:14.5px;color:var(--mut)}
+@media(max-width:760px){.wrap{padding-left:max(10px,env(safe-area-inset-left,0px));padding-right:max(10px,env(safe-area-inset-right,0px))}#stage{border-radius:14px;overflow:visible}#stage svg.layer,#stage canvas,#dip{border-radius:14px}#cap{position:absolute;left:0;right:0;top:100%;bottom:auto;min-height:92px;align-items:center}#cap p{font-size:17px;line-height:1.4}#cap p>b{background:none;padding:0}#stage{margin-bottom:96px}.intro{grid-template-columns:minmax(0,1fr);margin-top:22px}#notes{columns:1}#chap{font-size:16px}.ctl button{min-width:38px}#time{display:none}#poster{padding-bottom:3%}.note{padding:18px}}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+ <section id="film" aria-label="The Breath Before the Song, animated film">
+  <div id="stage">
+   <svg class="layer" id="s1" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+   <canvas id="s3" aria-hidden="true"></canvas>
+   <svg class="layer" id="s2" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+   <div id="dip"></div>
+   <div id="cap" class="off"><p><b><span id="who"></span><span id="say"></span></b></p></div>
+   <div id="poster"><button id="go"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2l12 7-12 7z"/></svg>Play the film</button></div>
+  </div>
+  <p id="novoice" hidden><b>No voices yet: read along.</b> You will hear music only. The words are in the captions and in the transcript below.</p>
+  <div id="bar" role="presentation"><div id="fill"></div></div>
+  <div class="ctl">
+   <button id="prev" aria-label="Previous chapter"><svg viewBox="0 0 18 18"><path d="M3 2h2.500v14H3zM16 2v14L6.500 9z"/></svg></button>
+   <button id="play" aria-label="Play"></button>
+   <button id="next" aria-label="Next chapter"><svg viewBox="0 0 18 18"><path d="M12.500 2H15v14h-2.500zM2 2l9.500 7L2 16z"/></svg></button>
+   <div id="chap"></div><div id="time"></div>
+   <button id="spd" aria-label="Speed">1×</button>
+   <button id="mus" aria-label="Music" aria-pressed="true"><svg viewBox="0 0 18 18"><path d="M6 3l10-2v11.500a2.700 2.700 0 1 1-2-2.600V5L8 6.200v8.300a2.700 2.700 0 1 1-2-2.600z"/></svg></button>
+   <button id="cc" aria-label="Captions" aria-pressed="true">CC</button>
+   <button id="full" aria-label="Full screen"><svg viewBox="0 0 18 18"><path d="M1 1h6v2H3v4H1zM11 1h6v6h-2V3h-4zM1 11h2v4h4v2H1zM15 11h2v6h-6v-2h4z"/></svg></button>
+  </div>
+ </section>
+ <header class="intro">
+  <h1>The Breath Before the Song</h1>
+  <p><b id="len"></b>, five patients, one choir. At each decision the film waits a few seconds: answer before the ring runs out. <span id="state"></span></p>
+ </header>
+ <section id="tr" aria-label="Transcript"><h2>Transcript</h2><p>The current line lights up. Tap any line to jump to it.</p><div id="lines" tabindex="0"></div></section>
+ <section id="notes" aria-label="Every fact in the film"></section>
+ <p class="src">A fictional teaching story; the people are invented. The medicine follows Light's criteria and the serum–pleural albumin gradient; the 2022 AHA/ACC/HFSA heart failure guideline; Fleischner Society 2017 and USPSTF 2021 lung cancer screening; GINA; the ATS 2020 home oxygen guideline and GOLD; the Berlin definition, ARDS Network 2000 and PROSEVA 2013. For study, not for treating a patient.</p>
+</main>
+<script src="lib/three.min.js"></script>
+<script src="audio/en/timings.js"></script>
+<script src="script.js"></script>
+<script src="draw.js"></script>
+<script src="lungs3d.js"></script>
+<script src="scenes.js"></script>
+<script src="score.js"></script>
+<script src="player.js"></script>
+
+</body>
+</html>

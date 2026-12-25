@@ -1,0 +1,23 @@
+/* Inside the lung, in three.js: a cluster of air sacs with capillaries. pose(t,{breath,over,shut,cam,o2}) is pure. */
+function makeAlveoli(canvas){
+  const H=window.THREE;if(!H)return null;let r;try{r=new H.WebGLRenderer({canvas,antialias:true,alpha:true,preserveDrawingBuffer:false})}catch(e){return null}
+  r.setPixelRatio(Math.min(1.75,devicePixelRatio||1));const sc=new H.Scene(),cam=new H.PerspectiveCamera(38,16/9,.1,60),root=new H.Group();sc.add(root);
+  sc.add(new H.HemisphereLight(0xffffff,0xffc2d2,.85));const k=new H.DirectionalLight(0xffffff,.75);k.position.set(3,5,6);sc.add(k);const k2=new H.PointLight(0x8fd8ff,.6,30);k2.position.set(-5,-2,4);sc.add(k2);
+  const rnd=rng(17),sacs=[];
+  for(let i=0,n=0;i<4000&&n<46;i++){const a=rnd()*6.283,z=rnd()*2-1,q=1.25+rnd()*1.35,s=Math.sqrt(1-z*z),p=new H.Vector3(Math.cos(a)*s*q*1.25,z*q*.95,Math.sin(a)*s*q*.9),rad=.44+rnd()*.24;if(sacs.some(b=>b.p.distanceTo(p)<(b.rad+rad)*.86))continue;sacs.push({p,rad,ph:rnd(),open:rnd()<.3});n++}
+  const geo=new H.SphereGeometry(1,40,28);sacs.forEach((s,i)=>{const m=new H.MeshPhongMaterial({color:0xff9db8,transparent:true,opacity:.62,shininess:90,specular:0xffffff});s.m=new H.Mesh(geo,m);s.m.position.copy(s.p);root.add(s.m)});
+  // capillaries hug the sacs; red cells run in them
+  const vess=[];for(let i=0;i<9;i++){const pts=[];const s0=sacs[(i*5)%sacs.length],ax=new H.Vector3(rnd()-.5,rnd()-.5,rnd()-.5).normalize(),u=new H.Vector3(1,.3,.2).cross(ax).normalize(),v=ax.clone().cross(u);for(let j=0;j<=14;j++){const a=j/14*4.4+i;pts.push(s0.p.clone().addScaledVector(u,Math.cos(a)*s0.rad*1.22).addScaledVector(v,Math.sin(a)*s0.rad*1.22).addScaledVector(ax,(j/14-.5)*1.1))}
+    const c=new H.CatmullRomCurve3(pts);root.add(new H.Mesh(new H.TubeGeometry(c,60,.062,10),new H.MeshPhongMaterial({color:i%2?0xe2334a:0x8a4be0,transparent:true,opacity:.8,shininess:60})));for(let j=0;j<5;j++){const m=new H.Mesh(new H.SphereGeometry(.085,14,10),new H.MeshPhongMaterial({color:0xc4122c,shininess:40}));m.scale.y=.55;root.add(m);vess.push({c,m,o:j/5})}}
+  const N=150,pos=new Float32Array(N*3),pg=new H.BufferGeometry(),od=Array.from({length:N},(_, i)=>({s:sacs[i%sacs.length],d:new H.Vector3(rnd()-.5,rnd()-.5,rnd()-.5).normalize(),ph:rnd()}));pg.setAttribute('position',new H.BufferAttribute(pos,3));
+  const dc=document.createElement('canvas');dc.width=dc.height=48;const x=dc.getContext('2d');x.fillStyle='#fff';x.beginPath();x.arc(24,24,20,0,7);x.fill();const o2=new H.Points(pg,new H.PointsMaterial({size:.13,map:new H.CanvasTexture(dc),color:0x1f8bff,transparent:true,depthWrite:false}));root.add(o2);
+  const cH=new H.Color(0xff9db8),cS=new H.Color(0xc9a25a),cO=new H.Color(0xff3b4e),cc=new H.Color();let W=0,Hh=0;
+  return{pose(t,q){const w=canvas.clientWidth,h=canvas.clientHeight;if(w!==W||h!==Hh){W=w;Hh=h;if(w&&h){r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}}if(!W||!Hh)return;
+    const b=(1-Math.cos(t/(q.breath||4)*6.283))/2;
+    sacs.forEach(s=>{const inj=q.shut||0,ov=q.over||0;let k;if(s.open)k=1+b*(.16+.62*ov);else k=(1+b*.16)*(1-.45*inj)+b*.05*inj;s.m.scale.setScalar(s.rad*k);cc.copy(cH);if(s.open)cc.lerp(cO,ov*b*.9);else cc.lerp(cS,inj*.85);s.m.material.color.copy(cc);s.m.material.opacity=s.open?.62-.22*ov*b:.62+.25*inj});
+    vess.forEach(v=>v.m.position.copy(v.c.getPoint((v.o+t*.09)%1)));
+    od.forEach((d,i)=>{const f=(d.ph+t*.12)%1,rr=d.s.rad*(f<.5?.25+f*.9:.7+(f-.5)*1.5);pos[i*3]=d.s.p.x+d.d.x*rr;pos[i*3+1]=d.s.p.y+d.d.y*rr;pos[i*3+2]=d.s.p.z+d.d.z*rr});pg.attributes.position.needsUpdate=true;o2.material.opacity=1-.65*(q.shut||0);
+    root.rotation.set(.12*wave(t,19),t*.09,0);cam.position.set(q.x||0,.2,q.cam||8.4);cam.lookAt(q.x||0,0,0);r.render(sc,cam)}}}
+/* The same scene drawn flat, for a device without WebGL or three.js. */
+function flatAlveoli(cv){const x=cv.getContext('2d');if(!x)return null;const r=rng(17),S=[];for(let i=0;i<900&&S.length<44;i++){const s={x:(r()-.5)*7,y:(r()-.5)*4,r:.42+r()*.3,open:r()<.3};if(!S.some(b=>Math.hypot(b.x-s.x,b.y-s.y)<(b.r+s.r)*.85))S.push(s)}
+  return{pose(t,q){const w=cv.width=cv.clientWidth*2,h=cv.height=cv.clientHeight*2,k=h/9*(8.4/(q.cam||8.4)),b=(1-Math.cos(t/(q.breath||4)*6.283))/2;x.translate(w/2,h/2);S.forEach(s=>{const R_=s.r*k*(s.open?1+b*(.16+.6*(q.over||0)):(1+b*.16)*(1-.45*(q.shut||0)));x.beginPath();x.arc(s.x*k,s.y*k,R_,0,7);x.fillStyle=s.open?`rgba(255,${150-80*(q.over||0)*b|0},170,.7)`:(q.shut||0)>.5?'rgba(214,176,104,.85)':'rgba(255,157,184,.7)';x.fill();x.lineWidth=3;x.strokeStyle='rgba(226,51,74,.6)';x.stroke()});for(let i=0;i<60;i++){const s=S[i%S.length],a=i*2.4+t*.6;x.beginPath();x.arc((s.x+Math.cos(a)*s.r*.6)*k,(s.y+Math.sin(a)*s.r*.6)*k,k*.05,0,7);x.fillStyle='#1f8bff';x.fill()}}}}
